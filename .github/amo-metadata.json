@@ -1,7 +1,7 @@
 {
   "categories": ["other"],
   "summary": { "en-US": "Hides the top bar on claude.ai artifacts. Save artifacts and choose per artifact whether the bar is hidden." },
-  "homepage": { "en-US": "https://github.com/SimpliAj/FrameBuddy" },
+  "homepage": { "en-US": "https://framebuddy.simpliaj.xyz" },
   "support_url": { "en-US": "https://github.com/SimpliAj/FrameBuddy/issues" },
   "version": { "license": "MIT" }
 }
