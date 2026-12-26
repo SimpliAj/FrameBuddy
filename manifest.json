@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "FrameBuddy",
-  "version": "1.0.0",
+  "name": "FrameBuddy: Fullscreen Claude Artifacts",
+  "short_name": "FrameBuddy",
+  "version": "1.0.1",
   "description": "Hides the top bar on claude.ai artifacts. Save artifacts and choose per artifact whether the bar is hidden.",
   "permissions": [
     "storage",

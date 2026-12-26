@@ -27,7 +27,7 @@ permissions:
 
 env:
   NAME: FrameBuddy
-  FIREFOX_NAME: "FrameBuddy: Full-Tab Claude Artifacts"
+  FIREFOX_NAME: "FrameBuddy: Fullscreen Claude Artifacts"
   # Repository variable: the id from the Chrome Web Store dashboard, once the item exists there.
   CWS_EXTENSION_ID: ${{ vars.CWS_EXTENSION_ID }}
   TAG: ${{ github.event.release.tag_name || inputs.tag }}
