@@ -3,7 +3,7 @@
 #   <name>-store-<version>.zip  files at the root, without the manifest's "key" (Chrome Web Store)
 #   <name>-firefox-<version>.zip  the same with Firefox's manifest (addons.mozilla.org)
 # usage: python3 build-zips.py <Name> <tag>
-import json, os, subprocess, sys, zipfile
+import json, os, re, subprocess, sys, zipfile
 
 name, tag = sys.argv[1], sys.argv[2]
 SKIP = ('docs/', 'screenshots/', 'discord-bot/', '.github/', '.gitignore', 'README.md')  # not part of the extension
@@ -21,7 +21,9 @@ firefox_manifest = {k: v for k, v in store_manifest.items() if k != 'minimum_chr
 # Firefox allows 45 characters for the name.
 if len(manifest['name']) > 45:
     firefox_manifest['name'] = os.environ['FIREFOX_NAME']
-firefox_manifest['background'] = {'scripts': [manifest['background']['service_worker']], 'type': manifest['background'].get('type', 'classic')}
+worker = manifest['background']['service_worker']
+imported = re.findall(r'importScripts\("([^"]+)"\)', open(worker).read())  # Firefox has no importScripts in an event page
+firefox_manifest['background'] = {'scripts': imported + [worker], 'type': manifest['background'].get('type', 'classic')}
 firefox_manifest['browser_specific_settings'] = {'gecko': {
     'id': f'{name.lower()}@simpliaj.xyz', 'strict_min_version': '140.0',
     'data_collection_permissions': {'required': ['none']},

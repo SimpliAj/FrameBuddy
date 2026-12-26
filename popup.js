@@ -21,6 +21,7 @@ function stateText(hidden) {
 async function render() {
   const settings = await loadSettings();
   $("defaultHide").setAttribute("aria-checked", settings.defaultHide);
+  $("whatsNew").setAttribute("aria-checked", settings.whatsNew);
 
   const id = artifactIdFromUrl(tab?.url);
   const current = $("current");
@@ -81,7 +82,10 @@ async function render() {
 $("defaultHide").addEventListener("click", (e) =>
   chrome.storage.sync.set({ defaultHide: e.currentTarget.getAttribute("aria-checked") !== "true" })
 );
-$("shortcuts").addEventListener("click", () => chrome.tabs.create({ url: "chrome://extensions/shortcuts" }));
+$("whatsNew").addEventListener("click", (e) =>
+  chrome.storage.sync.set({ whatsNew: e.currentTarget.getAttribute("aria-checked") !== "true" })
+);
+$("shortcuts").addEventListener("click", () => (chrome.commands?.openShortcutSettings ? chrome.commands.openShortcutSettings() : chrome.tabs.create({ url: "chrome://extensions/shortcuts" })));
 chrome.storage.onChanged.addListener(render);
 
 chrome.tabs.query({ active: true, currentWindow: true }).then(([t]) => { tab = t; render(); });

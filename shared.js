@@ -1,4 +1,4 @@
-const DEFAULTS = { defaultHide: true, artifacts: {} };
+const DEFAULTS = { defaultHide: true, whatsNew: true, artifacts: {} };
 
 function artifactIdFromUrl(url) {
   const m = /^https:\/\/claude\.ai\/artifact\/([^/?#]+)/.exec(url || "");
