@@ -1,23 +1,58 @@
-<p align="center"><img src="icons/icon128.png" width="120" alt=""></p>
-<h1 align="center">ArtiBuddy</h1>
-<p align="center">Hides the top bar on claude.ai artifacts, so an artifact fills the whole tab.<br>Save the artifacts you use and choose for each one whether the bar is hidden.</p>
+<p align="center">
+  <img src="screenshots/banner.png" alt="FrameBuddy: your Claude artifact, the whole tab" width="100%">
+</p>
+
+<p align="center">
+  <img src="screenshots/hero.png" alt="FrameBuddy popup with saved artifacts and a switch for each one" width="100%">
+</p>
+
+# FrameBuddy
+
+FrameBuddy is a browser extension for Chrome, Firefox, Brave, Opera, Opera GX and other Chromium browsers that hides the top bar on **claude.ai artifacts**, so an artifact fills the whole tab. Save the artifacts you use and choose for each one whether the bar is hidden.
+
+Formerly **ArtiBuddy**.
 
 ## Features
-
 - **Hide the bar automatically** on every artifact you open on claude.ai.
 - **Save artifacts** from the popup and open them again with one click.
 - **Choose per artifact.** Saved artifacts override the default, so you can hide the bar everywhere except on a few, or the other way round.
 - **Toggle it with one key.** Alt+Shift+H shows or hides the bar on the open artifact, for example to reach its menu.
 - **Synced** between your computers through your browser account.
 
-## How to use it
+<p align="center">
+  <img src="screenshots/before-after.png" alt="The same artifact with the bar and with FrameBuddy, filling the whole tab" width="100%">
+</p>
 
+## How to use it
 1. Open an artifact on claude.ai. The bar is hidden by default.
 2. Click the toolbar icon and press **Save** to keep the artifact in your list.
 3. Use the switch next to an artifact to choose whether its bar is hidden.
 
-## Privacy
+<p align="center">
+  <img src="screenshots/popup.png" alt="The popup: the open artifact, saved artifacts and the general settings" width="360">
+</p>
 
+## Installation
+
+### Chrome Web Store and Firefox Add-ons
+Store listings are in review. The links follow here once they are live.
+
+### From source
+1. Download the zip from the newest [release](https://github.com/SimpliAj/FrameBuddy/releases) and unpack it, or clone this repository.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and pick the folder.
+
+The code is plain JavaScript without dependencies or a build step.
+
+## Files
+| File | Content |
+|---|---|
+| `content.js` | Finds the bar on artifact pages and hides it |
+| `shared.js` | Settings and saved artifacts, used by every part |
+| `popup.html`, `popup.js`, `popup.css` | The popup |
+| `background.js` | The Alt+Shift+H shortcut |
+
+## Privacy
 Everything stays in your browser. There is no server and no tracking.
 
 | Permission | Why |
@@ -26,16 +61,8 @@ Everything stays in your browser. There is no server and no tracking.
 | `activeTab` | Read the address and title of the open tab when you use the popup or the shortcut |
 | Access to `claude.ai` | Hide the bar on artifact pages |
 
-## Install from source
-
-1. Download the zip from the newest [release](https://github.com/SimpliAj/ArtiBuddy/releases) and unpack it, or clone this repository.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and pick the folder.
-
 ## Releases
-
 Publishing a GitHub release builds the zips, attaches them to the release and submits the extension to the Chrome Web Store and Firefox Add-ons (see `.github/workflows/release.yml`). The version in `manifest.json` must match the release tag.
 
 ## License
-
-MIT
+MIT. This is an independent project. It is not affiliated with Anthropic.

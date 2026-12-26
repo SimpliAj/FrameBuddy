@@ -26,8 +26,8 @@ permissions:
   contents: read
 
 env:
-  NAME: ArtiBuddy
-  FIREFOX_NAME: "ArtiBuddy: Hide the Claude Artifact Bar"
+  NAME: FrameBuddy
+  FIREFOX_NAME: "FrameBuddy: Full-Tab Claude Artifacts"
   # The id from the Chrome Web Store dashboard, once the item exists there.
   CWS_EXTENSION_ID: ""
   TAG: ${{ github.event.release.tag_name || inputs.tag }}

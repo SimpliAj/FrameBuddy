@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "ArtiBuddy",
+  "name": "FrameBuddy",
   "version": "1.0.0",
   "description": "Hides the top bar on claude.ai artifacts. Save artifacts and choose per artifact whether the bar is hidden.",
   "permissions": [
@@ -12,7 +12,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "ArtiBuddy",
+    "default_title": "FrameBuddy",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",

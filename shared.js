@@ -6,7 +6,7 @@ function artifactIdFromUrl(url) {
 }
 
 function cleanTitle(title) {
-  return (title || "").replace(/\s*[-|–]\s*Claude\s*$/i, "").trim() || "Artefakt";
+  return (title || "").replace(/\s*[-|–]\s*Claude\s*$/i, "").trim() || "Artifact";
 }
 
 async function loadSettings() {

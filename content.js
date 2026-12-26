@@ -17,7 +17,7 @@ document.documentElement.appendChild(style);
 let settings = null;
 let lastUrl = "";
 
-// Die Leiste: oberstes, fast bildschirmbreites, flaches Element, das den Teilen-Knopf enthält.
+// The bar: the topmost, almost full-width, flat element that holds the Share button.
 function findBar() {
   const buttons = [...document.querySelectorAll("button, a")].filter((el) =>
     /^(Teilen|Share|Chatten|Chat)$/i.test(el.textContent.trim())
