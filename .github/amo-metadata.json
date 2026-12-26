@@ -18,6 +18,6 @@
     "license": "MIT"
   },
   "description": {
-    "en-US": "FrameBuddy hides the top bar on claude.ai artifacts, so an artifact fills the whole tab.\n\n• The bar is hidden automatically on every artifact you open.\n• Save the artifacts you use and open them again with one click.\n• Choose per artifact: hide the bar everywhere except on a few, or the other way round.\n• Alt+Shift+H shows or hides the bar on the open artifact, for example to reach its menu.\n• Your saved artifacts sync between your computers through your browser account.\n\nEverything stays in your browser. No server, no account, no tracking.\nNot affiliated with Anthropic."
+    "en-US": "FrameBuddy hides the top bar on claude.ai artifacts, so an artifact fills the whole tab.\n\n• The bar is hidden automatically on every artifact you open.\n• Save the artifacts you use and open them again with one click.\n• New artifacts get a \"+\" on the toolbar icon and a small Save prompt, so you can save them right away.\n• Choose per artifact: hide the bar everywhere except on a few, or the other way round.\n• Alt+Shift+H shows or hides the bar on the open artifact, for example to reach its menu.\n• Your saved artifacts sync between your computers through your browser account.\n\nEverything stays in your browser. No server, no account, no tracking.\nNot affiliated with Anthropic."
   }
 }

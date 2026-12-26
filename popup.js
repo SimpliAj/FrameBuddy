@@ -22,6 +22,7 @@ async function render() {
   const settings = await loadSettings();
   $("defaultHide").setAttribute("aria-checked", settings.defaultHide);
   $("whatsNew").setAttribute("aria-checked", settings.whatsNew);
+  $("suggestSave").setAttribute("aria-checked", settings.suggestSave);
 
   const id = artifactIdFromUrl(tab?.url);
   const current = $("current");
@@ -81,6 +82,9 @@ async function render() {
 
 $("defaultHide").addEventListener("click", (e) =>
   chrome.storage.sync.set({ defaultHide: e.currentTarget.getAttribute("aria-checked") !== "true" })
+);
+$("suggestSave").addEventListener("click", (e) =>
+  chrome.storage.sync.set({ suggestSave: e.currentTarget.getAttribute("aria-checked") !== "true" })
 );
 $("whatsNew").addEventListener("click", (e) =>
   chrome.storage.sync.set({ whatsNew: e.currentTarget.getAttribute("aria-checked") !== "true" })

@@ -17,3 +17,11 @@ chrome.runtime.onInstalled.addListener(async ({ reason, previousVersion }) => {
     chrome.tabs.create({ url: `https://framebuddy.simpliaj.xyz/updated/?v=${version}` });
   }
 });
+
+// The content script reports whether the open artifact is saved; unsaved ones get a "+" on the icon.
+chrome.runtime.onMessage.addListener((msg, sender) => {
+  if (msg?.type !== "artifact" || !sender.tab) return;
+  chrome.action.setBadgeText({ tabId: sender.tab.id, text: msg.unsaved ? "+" : "" });
+  chrome.action.setBadgeBackgroundColor({ tabId: sender.tab.id, color: "#ff9466" });
+  chrome.action.setTitle({ tabId: sender.tab.id, title: msg.unsaved ? "FrameBuddy: save this artifact" : "FrameBuddy" });
+});

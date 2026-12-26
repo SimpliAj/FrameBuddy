@@ -17,6 +17,7 @@ Formerly **ArtiBuddy**.
 ## Features
 - **Hide the bar automatically** on every artifact you open on claude.ai.
 - **Save artifacts** from the popup and open them again with one click.
+- **Never miss one.** A new artifact gets a "+" on the toolbar icon and a small Save prompt on the page (you can turn the prompt off).
 - **Choose per artifact.** Saved artifacts override the default, so you can hide the bar everywhere except on a few, or the other way round.
 - **Toggle it with one key.** Alt+Shift+H shows or hides the bar on the open artifact, for example to reach its menu.
 - **Synced** between your computers through your browser account.
