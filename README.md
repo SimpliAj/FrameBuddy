@@ -10,6 +10,8 @@
 
 FrameBuddy is a browser extension for Chrome, Firefox, Brave, Opera, Opera GX and other Chromium browsers that hides the top bar on **claude.ai artifacts**, so an artifact fills the whole tab. Save the artifacts you use and choose for each one whether the bar is hidden.
 
+**Website:** [framebuddy.simpliaj.xyz](https://framebuddy.simpliaj.xyz)
+
 Formerly **ArtiBuddy**.
 
 ## Features

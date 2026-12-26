@@ -5,70 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FrameBuddy: Claude artifacts in the whole tab</title>
 <meta name="description" content="FrameBuddy is a free browser extension for Chrome, Firefox, Brave and Opera that hides the top bar on claude.ai artifacts, so an artifact fills the whole tab.">
-<link rel="icon" href="logo.svg">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="site.css">
 <style>
-:root { --bg: #20242c; --surface: #2b303a; --line: #3a414e; --text: #f1f2f4; --soft: #cfd3da; --muted: #aab1bd; --blue: #8f7dff; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 16.5px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-a { color: var(--blue); text-underline-offset: 3px; }
-a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
-.page { max-width: 66rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.brand { display: inline-flex; align-items: center; gap: .55rem; font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
-.brand img { width: 2.4rem; image-rendering: pixelated; }
-.top nav { display: flex; gap: 1.25rem; font-size: .95rem; }
-.top nav a { color: var(--muted); text-decoration: none; }
-.top nav a:hover { color: var(--text); }
-
-.hero { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; margin: 4rem 0 0; }
-.hero h1 { margin: 0 0 1rem; font-size: clamp(2.6rem, 6.5vw, 4.4rem); line-height: 1.02; font-weight: 800; letter-spacing: -.035em; }
-.hero p { margin: 0 0 2rem; color: var(--soft); font-size: 1.15rem; max-width: 33rem; }
-.shot { display: block; width: 100%; max-width: 21rem; height: auto; filter: drop-shadow(0 18px 40px rgba(0,0,0,.35)); }
-
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3.5rem; align-items: center; margin-top: 4.5rem; }
+.hero h1 { margin: 0 0 1.2rem; font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.02; }
+.hero p { margin: 0 0 2rem; color: var(--muted); font-size: 1.15rem; max-width: 31rem; }
 .get { display: flex; flex-wrap: wrap; gap: .75rem; }
-.btn { display: inline-flex; align-items: center; gap: .6rem; padding: .8rem 1.35rem; border-radius: 999px; font-weight: 600; text-decoration: none; color: var(--text); background: var(--surface); border: 1px solid var(--line); }
-.btn:hover { border-color: var(--muted); }
-.btn.main { background: var(--blue); border-color: var(--blue); color: #14171d; }
-.btn.main:hover { background: #a597ff; }
-.btn img { flex-shrink: 0; }
-.works { margin: 1rem 0 0; color: var(--muted); font-size: .95rem; }
+.btn { display: inline-flex; align-items: center; gap: .6rem; padding: .8rem 1.3rem; font-weight: 600; text-decoration: none; color: var(--paper); border: 2px solid var(--line); background: var(--deep); }
+.btn:hover { border-color: var(--violet-soft); }
+.btn.main { background: var(--orange); border-color: var(--orange); color: var(--deep); box-shadow: 4px 4px 0 var(--violet); }
+.btn.main:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--violet); }
+.hero .works { margin: 1.4rem 0 0; color: var(--muted); font-size: .95rem; }
 
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; margin: 4.5rem 0 0; padding: 0; list-style: none; }
-.facts li { padding: 1.1rem 1.25rem; border-radius: 16px; background: var(--surface); color: var(--soft); }
-.facts b { display: block; color: var(--text); margin-bottom: .15rem; }
+/* The demo: an artifact in a window, inside pixel corner brackets. */
+.stage { position: relative; padding: 22px; }
+.stage::before, .stage::after, .stage i::before, .stage i::after { content: ""; position: absolute; width: 34px; height: 34px; border: 0 solid var(--orange); }
+.stage::before { top: 0; left: 0; border-width: 6px 0 0 6px; }
+.stage::after { top: 0; right: 0; border-width: 6px 6px 0 0; }
+.stage i::before { bottom: 0; left: 0; border-width: 0 0 6px 6px; }
+.stage i::after { bottom: 0; right: 0; border-width: 0 6px 6px 0; }
+.win { background: #fff; overflow: hidden; box-shadow: 0 24px 60px rgba(5, 3, 20, .5); }
+.chrome { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: #e6e3f5; }
+.chrome span { width: 10px; height: 10px; border-radius: 50%; background: #c4bfdc; }
+.chrome b { margin-left: 10px; flex: 1; background: #fff; border-radius: 10px; padding: 2px 12px; font: 400 12px Figtree, sans-serif; color: #6b6787; }
+.bar { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; background: #faf9f7; color: #3a3650; font-size: 14px; border-bottom: 1px solid #ebe9f2; transition: height .35s ease, opacity .25s ease; }
+.bar em { font-style: normal; font-size: 13px; background: #2a2640; color: #fff; padding: 3px 10px; border-radius: 6px; }
+.art { height: 300px; background: var(--deep); padding: 18px; display: flex; flex-direction: column; gap: 12px; transition: height .35s ease; }
+.art .kpis { display: flex; gap: 10px; }
+.art .kpis div { flex: 1; background: #261f57; padding: 10px 12px; }
+.art small { display: block; color: var(--muted); font-size: 12px; }
+.art strong { font: 600 22px Pixelify, monospace; }
+.art .chart { flex: 1; display: flex; align-items: flex-end; gap: 7px; background: #261f57; padding: 12px; }
+.art .chart u { flex: 1; background: var(--violet); }
+.art .chart u:nth-child(3n) { background: var(--orange); }
+.stage.hidden .bar { height: 0; opacity: 0; border: 0; }
+.stage.hidden .art { height: 344px; }
+.toggle { display: flex; align-items: center; gap: .8rem; margin: 1.1rem 0 0 22px; background: none; border: 0; color: var(--paper); font: 600 1rem Figtree, sans-serif; cursor: pointer; padding: 0; }
+.toggle .sw { width: 52px; height: 28px; background: var(--line); position: relative; }
+.toggle .sw::after { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; background: var(--paper); transition: left .15s ease; }
+.toggle[aria-pressed="true"] .sw { background: var(--violet); }
+.toggle[aria-pressed="true"] .sw::after { left: 28px; }
+.toggle kbd { font: 500 .85rem Pixelify, monospace; color: var(--muted); }
 
-footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-footer a { color: var(--muted); }
-@media (max-width: 46rem) { .hero { grid-template-columns: 1fr; margin-top: 3rem; } .shot { margin: 0 auto; } }
-@media (max-width: 34rem) { .top nav a:not(:first-child) { display: none; } }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin: 6rem 0 0; padding: 0; list-style: none; }
+.facts li { border-top: 4px solid var(--violet); padding-top: 1.1rem; color: var(--muted); }
+.facts li:nth-child(2) { border-color: var(--orange); }
+.facts h3 { margin: 0 0 .35rem; font-size: 1.35rem; color: var(--paper); }
+.private { margin: 3.5rem 0 0; padding: 1.4rem 1.6rem; background: var(--deep); color: var(--muted); max-width: 44rem; }
+.private b { color: var(--paper); }
+@media (max-width: 52rem) { .hero { grid-template-columns: 1fr; margin-top: 3rem; } .facts { grid-template-columns: 1fr; gap: 1.75rem; margin-top: 4rem; } }
+@media (max-width: 34rem) { .top nav a:not(:first-child) { display: none; } .art { height: 240px; } .stage.hidden .art { height: 284px; } }
+@media (prefers-reduced-motion: reduce) { .bar, .art, .toggle .sw::after { transition: none; } }
 </style>
 </head>
 <body>
 <div class="page">
   <header class="top">
-    <a class="brand" href="./"><img src="logo.svg" alt="">FrameBuddy</a>
+    <a class="brand" href="./"><img src="icon.png" alt="" width="36" height="36">FrameBuddy</a>
     <nav><a href="updated/">What's new</a><a href="https://github.com/SimpliAj/FrameBuddy">GitHub</a></nav>
   </header>
 
   <section class="hero">
     <div>
       <h1>Your artifact, the whole tab.</h1>
-      <p>FrameBuddy hides the bar on top of claude.ai artifacts, so a dashboard, game or tool you built fills the whole tab. Save the artifacts you use and choose for each one whether the bar is hidden.</p>
+      <p>FrameBuddy hides the bar on top of claude.ai artifacts, so the dashboard, game or tool you built fills the whole window. Save the artifacts you use and choose for each one whether the bar is hidden.</p>
       <div class="get">
-        <a class="btn" id="chrome" href="https://github.com/SimpliAj/FrameBuddy/releases/latest"><img src="browsers/chrome.svg" alt="" width="22" height="22"><span>Add to Chrome</span></a>
-        <a class="btn" id="firefox" href="https://github.com/SimpliAj/FrameBuddy/releases/latest"><img src="browsers/firefox.svg" alt="" width="22" height="22"><span>Add to Firefox</span></a>
+        <a class="btn main" id="chrome" href="https://github.com/SimpliAj/FrameBuddy/releases/latest"><img src="browsers/chrome.svg" alt="" width="22" height="22"><span>Download for Chrome</span></a>
+        <a class="btn" id="firefox" href="https://github.com/SimpliAj/FrameBuddy/releases/latest"><img src="browsers/firefox.svg" alt="" width="22" height="22"><span>Firefox</span></a>
       </div>
-      <p class="works">Works in Chrome, Firefox, Brave, Opera, Opera GX and Vivaldi. Free. The store listings are in review; until then, get the zip from GitHub.</p>
+      <p class="works">Free. Works in Chrome, Firefox, Brave, Opera, Opera GX and Vivaldi. The store listings are in review, until then the download is the zip from GitHub.</p>
     </div>
-    <img class="shot" src="popup.webp" width="360" height="547" alt="FrameBuddy's popup with the open artifact, four saved artifacts and a switch for each">
+    <div>
+      <div class="stage hidden" id="stage"><i></i>
+        <div class="win">
+          <div class="chrome"><span></span><span></span><span></span><b>claude.ai/artifact/…</b></div>
+          <div class="bar"><span>Sales dashboard Q4</span><em>Share</em></div>
+          <div class="art">
+            <div class="kpis"><div><small>Revenue</small><strong>$184k</strong></div><div><small>Orders</small><strong>2,310</strong></div><div><small>Growth</small><strong>+12%</strong></div></div>
+            <div class="chart"><u style="height:38%"></u><u style="height:52%"></u><u style="height:46%"></u><u style="height:61%"></u><u style="height:57%"></u><u style="height:72%"></u><u style="height:66%"></u><u style="height:80%"></u><u style="height:74%"></u><u style="height:90%"></u></div>
+          </div>
+        </div>
+      </div>
+      <button class="toggle" id="toggle" aria-pressed="true" aria-controls="stage"><span class="sw"></span>Bar hidden <kbd>Alt+Shift+H</kbd></button>
+    </div>
   </section>
 
   <ul class="facts">
-    <li><b>No bar on top</b>Hidden on every artifact you open, automatically.</li>
-    <li><b>Saved artifacts</b>Open the ones you use again with one click.</li>
-    <li><b>One key</b>Alt+Shift+H shows or hides the bar on the open artifact.</li>
-    <li><b>Stays in your browser</b>No server, no tracking. Synced through your browser account.</li>
+    <li><h3>No bar on top</h3>Hidden on every artifact you open, without a click.</li>
+    <li><h3>Saved artifacts</h3>The ones you use, one click away in the popup, each with its own switch.</li>
+    <li><h3>One key</h3>Alt+Shift+H brings the bar back when you need its menu.</li>
   </ul>
+
+  <p class="private"><b>Stays in your browser.</b> No server, no account, no tracking. Your saved artifacts sync through your browser account.</p>
 
   <footer>
     <a href="updated/">What's new</a>
@@ -79,14 +108,22 @@ footer a { color: var(--muted); }
   </footer>
 </div>
 <script>
-// Put the store for the visitor's browser first and name the browser on it.
+const stage = document.getElementById('stage'), toggle = document.getElementById('toggle');
+toggle.addEventListener('click', () => {
+  const hidden = stage.classList.toggle('hidden');
+  toggle.setAttribute('aria-pressed', String(hidden));
+  toggle.childNodes[1].textContent = hidden ? 'Bar hidden ' : 'Bar visible ';
+});
+// Name the visitor's browser on the main button.
 (async () => {
   const ua = navigator.userAgent, chrome = document.getElementById('chrome'), firefox = document.getElementById('firefox');
-  if (/Firefox\//.test(ua)) { firefox.classList.add('main'); return; }
-  const name = (navigator.brave && await navigator.brave.isBrave()) ? 'Brave' : /OPR\//.test(ua) ? 'Opera' : /Vivaldi/.test(ua) ? 'Vivaldi' : /Edg\//.test(ua) ? null : /Chrome\//.test(ua) ? 'Chrome' : null;
-  chrome.classList.add('main');
-  chrome.querySelector('span').textContent = name ? `Add to ${name}` : 'Chrome Web Store';
-  if (name && name !== 'Chrome') chrome.querySelector('img').src = `browsers/${name.toLowerCase()}.svg`;
+  if (/Firefox\//.test(ua)) {
+    chrome.classList.remove('main'); firefox.classList.add('main');
+    chrome.querySelector('span').textContent = 'Chrome'; firefox.querySelector('span').textContent = 'Download for Firefox';
+    return;
+  }
+  const name = (navigator.brave && await navigator.brave.isBrave()) ? 'Brave' : /OPR\//.test(ua) ? 'Opera' : /Vivaldi/.test(ua) ? 'Vivaldi' : null;
+  if (name) { chrome.querySelector('span').textContent = `Download for ${name}`; chrome.querySelector('img').src = `browsers/${name.toLowerCase()}.svg`; }
 })();
 </script>
 </body>

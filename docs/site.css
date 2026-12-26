@@ -1,0 +1,21 @@
+@font-face { font-family: Pixelify; src: url(fonts/pixelify.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Figtree; src: url(fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+:root {
+  --night: #1d1745; --deep: #151034; --line: #352c6e; --violet: #7f6bff; --violet-soft: #a99bff;
+  --orange: #ff9466; --paper: #f4f1ff; --muted: #b3acd9;
+}
+* { box-sizing: border-box; }
+html { background: var(--night); }
+body { margin: 0; color: var(--paper); font: 400 17px/1.6 Figtree, system-ui, sans-serif; }
+a { color: var(--orange); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.page { max-width: 68rem; margin: 0 auto; padding: 1.75rem 1.5rem 3rem; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; color: var(--paper); text-decoration: none; font: 600 1.35rem Pixelify, monospace; }
+.brand img, .px { image-rendering: pixelated; }
+.top nav { display: flex; gap: 1.4rem; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--paper); }
+h1, h2, h3, .num { font-family: Pixelify, monospace; font-weight: 600; letter-spacing: 0; }
+footer { margin-top: 4.5rem; padding-top: 1.5rem; border-top: 2px dashed var(--line); color: var(--muted); font-size: .95rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+footer a { color: var(--muted); }
