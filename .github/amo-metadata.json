@@ -1,7 +1,20 @@
 {
-  "categories": ["other"],
-  "summary": { "en-US": "Hides the top bar on claude.ai artifacts. Save artifacts and choose per artifact whether the bar is hidden." },
-  "homepage": { "en-US": "https://framebuddy.simpliaj.xyz" },
-  "support_url": { "en-US": "https://github.com/SimpliAj/FrameBuddy/issues" },
-  "version": { "license": "MIT" }
+  "categories": [
+    "other"
+  ],
+  "summary": {
+    "en-US": "Hides the top bar on claude.ai artifacts. Save artifacts and choose per artifact whether the bar is hidden."
+  },
+  "homepage": {
+    "en-US": "https://framebuddy.simpliaj.xyz"
+  },
+  "support_url": {
+    "en-US": "https://github.com/SimpliAj/FrameBuddy/issues"
+  },
+  "version": {
+    "license": "MIT"
+  },
+  "description": {
+    "en-US": "FrameBuddy hides the top bar on claude.ai artifacts, so an artifact fills the whole tab.\n\n• The bar is hidden automatically on every artifact you open.\n• Save the artifacts you use and open them again with one click.\n• Choose per artifact: hide the bar everywhere except on a few, or the other way round.\n• Alt+Shift+H shows or hides the bar on the open artifact, for example to reach its menu.\n• Your saved artifacts sync between your computers through your browser account.\n\nEverything stays in your browser. No server, no account, no tracking.\nNot affiliated with Anthropic."
+  }
 }
