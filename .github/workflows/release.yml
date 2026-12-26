@@ -1,0 +1,122 @@
+# On every published GitHub release: build the zips, attach the one for "Load unpacked" to the release,
+# submit the store zip to the Chrome Web Store and the Firefox zip to addons.mozilla.org.
+# Chrome needs the secret CWS_SERVICE_ACCOUNT and the variable CWS_PUBLISHER_ID, Firefox the secrets
+# AMO_JWT_ISSUER and AMO_JWT_SECRET. A store without them is skipped with a warning.
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build again, e.g. v2.0.4
+        required: true
+      stores:
+        description: Where to submit
+        type: choice
+        options: [all, chrome, firefox, none]
+        default: all
+      replace_pending:
+        description: Chrome - cancel a version that is still in review and submit this one instead
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  NAME: ArtiBuddy
+  FIREFOX_NAME: "ArtiBuddy: Hide the Claude Artifact Bar"
+  # The id from the Chrome Web Store dashboard, once the item exists there.
+  CWS_EXTENSION_ID: ""
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # attach the zip to the release
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+      # The build and upload scripts come from the newest commit, so an older tag can be submitted again.
+      - uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: .github
+
+      - name: Build zips
+        run: python3 ci/.github/scripts/build-zips.py "$NAME" "$TAG"
+
+      - name: Attach zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" "$NAME-${TAG#v}.zip" --clobber
+
+      - name: Keep the store zips
+        uses: actions/upload-artifact@v7
+        with:
+          name: zips
+          path: |
+            *-store-*.zip
+            *-firefox-*.zip
+
+  chrome:
+    needs: build
+    if: github.event_name == 'release' || inputs.stores == 'all' || inputs.stores == 'chrome'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github
+      - uses: actions/download-artifact@v8
+        with:
+          name: zips
+      - name: Chrome Web Store - upload and submit for review
+        env:
+          CWS_SERVICE_ACCOUNT: ${{ secrets.CWS_SERVICE_ACCOUNT }}
+          CWS_PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
+          CWS_REPLACE_PENDING: ${{ inputs.replace_pending || vars.CWS_REPLACE_PENDING }}
+        run: |
+          if [ -z "$CWS_SERVICE_ACCOUNT" ] || [ -z "$CWS_PUBLISHER_ID" ] || [ -z "$CWS_EXTENSION_ID" ]; then
+            echo "::warning::CWS_SERVICE_ACCOUNT, CWS_PUBLISHER_ID or CWS_EXTENSION_ID is not set, nothing was sent to the Chrome Web Store."
+            exit 0
+          fi
+          node .github/scripts/cws.mjs "$(echo "$NAME" | tr A-Z a-z)-store-${TAG#v}.zip"
+
+  firefox:
+    needs: build
+    if: github.event_name == 'release' || inputs.stores == 'all' || inputs.stores == 'firefox'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github
+      - uses: actions/download-artifact@v8
+        with:
+          name: zips
+      - name: Firefox Add-ons - upload and submit for review
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$AMO_JWT_ISSUER" ] || [ -z "$AMO_JWT_SECRET" ]; then
+            echo "::warning::AMO_JWT_ISSUER or AMO_JWT_SECRET is not set, nothing was sent to Firefox Add-ons."
+            exit 0
+          fi
+          # web-ext reads the credentials from these, so they stay out of the command line. Spaces from copying are dropped.
+          export WEB_EXT_API_KEY=$(printf %s "$AMO_JWT_ISSUER" | tr -d '[:space:]') WEB_EXT_API_SECRET=$(printf %s "$AMO_JWT_SECRET" | tr -d '[:space:]')
+          echo "::add-mask::$WEB_EXT_API_KEY"; echo "::add-mask::$WEB_EXT_API_SECRET"
+          if ! [[ $WEB_EXT_API_KEY =~ ^user:[0-9]+:[0-9]+$ ]]; then
+            echo "::error::AMO_JWT_ISSUER does not look like user:<number>:<number>. Copy the JWT issuer, not the JWT secret."
+            exit 1
+          fi
+          mkdir firefox && cd firefox && unzip -q "../$(echo "$NAME" | tr A-Z a-z)-firefox-${TAG#v}.zip"
+          # The listing metadata is sent with every version; the release notes go in as the version's notes.
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json body -q .body > ../notes.md || : > ../notes.md
+          python3 ../.github/scripts/amo-notes.py ../.github/amo-metadata.json ../notes.md > ../amo.json
+          npx --yes web-ext@10.10.0 sign --channel listed --amo-metadata ../amo.json --approval-timeout 0
+

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ArtiBuddy</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/logo.svg" alt="" width="32" height="32" style="image-rendering:pixelated">
+    <h1>ArtiBuddy</h1>
+  </header>
+
+  <main>
+    <div id="current" class="hero"></div>
+
+    <h2 class="group"><span>Saved artifacts</span><span id="count"></span></h2>
+    <div id="list" class="box"></div>
+
+    <h2 class="group">General</h2>
+    <div class="box">
+      <div class="row">
+        <span class="text">Hide the bar by default<small>For every artifact you haven't saved</small></span>
+        <button id="defaultHide" class="switch" role="switch" aria-label="Hide the bar by default"></button>
+      </div>
+      <div class="row">
+        <span class="text">Shortcut<small><kbd>Alt+Shift+H</kbd> shows or hides the bar</small></span>
+        <button id="shortcuts" class="btn">Change</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

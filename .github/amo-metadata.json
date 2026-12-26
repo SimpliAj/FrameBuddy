@@ -1,0 +1,7 @@
+{
+  "categories": ["other"],
+  "summary": { "en-US": "Hides the top bar on claude.ai artifacts. Save artifacts and choose per artifact whether the bar is hidden." },
+  "homepage": { "en-US": "https://github.com/SimpliAj/ArtiBuddy" },
+  "support_url": { "en-US": "https://github.com/SimpliAj/ArtiBuddy/issues" },
+  "version": { "license": "MIT" }
+}
