@@ -71,10 +71,10 @@
       <h1>Your artifact, the whole tab.</h1>
       <p>FrameBuddy hides the bar on top of claude.ai artifacts, so the dashboard, game or tool you built fills the whole window. Save the artifacts you use and choose for each one whether the bar is hidden.</p>
       <div class="get">
-        <a class="btn main" id="chrome" href="https://github.com/SimpliAj/FrameBuddy/releases/latest"><img src="browsers/chrome.svg" alt="" width="22" height="22"><span>Download for Chrome</span></a>
+        <a class="btn main" id="chrome" href="https://chromewebstore.google.com/detail/framebuddy/lamhlahngncgmohomdcaoagfjgakcanm"><img src="browsers/chrome.svg" alt="" width="22" height="22"><span>Add to Chrome</span></a>
         <a class="btn" id="firefox" href="https://github.com/SimpliAj/FrameBuddy/releases/latest"><img src="browsers/firefox.svg" alt="" width="22" height="22"><span>Firefox</span></a>
       </div>
-      <p class="works">Free. Works in Chrome, Firefox, Brave, Opera, Opera GX and Vivaldi. The store listings are in review, until then the download is the zip from GitHub.</p>
+      <p class="works">Free. Works in Chrome, Firefox, Brave, Opera, Opera GX and Vivaldi. The Firefox listing is in review, until then the Firefox download is the zip from GitHub.</p>
     </div>
     <div>
       <div class="stage hidden" id="stage"><i></i>
@@ -123,7 +123,7 @@ toggle.addEventListener('click', () => {
     return;
   }
   const name = (navigator.brave && await navigator.brave.isBrave()) ? 'Brave' : /OPR\//.test(ua) ? 'Opera' : /Vivaldi/.test(ua) ? 'Vivaldi' : null;
-  if (name) { chrome.querySelector('span').textContent = `Download for ${name}`; chrome.querySelector('img').src = `browsers/${name.toLowerCase()}.svg`; }
+  if (name) { chrome.querySelector('span').textContent = `Add to ${name}`; chrome.querySelector('img').src = `browsers/${name.toLowerCase()}.svg`; }
 })();
 </script>
 </body>

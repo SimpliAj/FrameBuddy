@@ -38,7 +38,8 @@ Formerly **ArtiBuddy**.
 ## Installation
 
 ### Chrome Web Store and Firefox Add-ons
-Store listings are in review. The links follow here once they are live.
+- **Chrome, Brave, Opera, Vivaldi:** [Chrome Web Store](https://chromewebstore.google.com/detail/framebuddy/lamhlahngncgmohomdcaoagfjgakcanm)
+- **Firefox:** the Add-ons listing is in review. Until then, use the Firefox zip from the newest [release](https://github.com/SimpliAj/FrameBuddy/releases).
 
 ### From source
 1. Download the zip from the newest [release](https://github.com/SimpliAj/FrameBuddy/releases) and unpack it, or clone this repository.
